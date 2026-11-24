@@ -37,7 +37,7 @@
     "list_handover_latest.md",
     "list_buyer_handover_latest.md"
    ],
-   "_note": "2026-10-06 照合で検出・登録。10-08 に枝 list_buyer と shared_data サブフォルダを確認（日次更新・活発）。【2026-10-09】list_buyer_handover_latest.md が 10/8 23:42 JST に到着——[Code] セッション「list_buyer 続き」（10/8 新設・session_01FA4xBiApPqdnda9WdrfCBT）が Drive 直接配置した実例（コネクタ保有 [Code] の2例目）。buyers/ サブフォルダも出現。親 list の作成元は Chat/Cowork とみられる【未確認・推測】。正式名はユーザー宣言で確定"
+   "_note": "2026-10-06 照合で検出・登録。10-08 に枝 list_buyer と shared_data サブフォルダを確認（日次更新・活発）。【2026-10-09】list_buyer_handover_latest.md が 10/8 23:42 JST に到着——[Code] セッション「list_buyer 続き」（10/8 新設・session_01FA4xBiApPqdnda9WdrfCBT）が Drive 直接配置した実例（コネクタ保有 [Code] の2例目）。buyers/ サブフォルダも出現。親 list の作成元は Chat/Cowork とみられる【未確認・推測】。正式名はユーザー宣言で確定。【2026-11-25 検出】新セッション「list 3」（11/24 16:57 JST・ローカルCLI＝Mac・machine-id タグ付き）が稼働——Artisan(ZOZO) を収集元に使うかの選択待ちと申告。list/ 直下にシステムフォルダ .claude/.cc-writes が出現（11/24 16:58・追加のみ・削除なし）"
   },
   "shorui_shusei": {
    "expected": [
