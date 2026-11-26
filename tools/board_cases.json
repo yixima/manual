@@ -171,6 +171,13 @@
    ],
    "_note": "2026-11-12 登録。「kobo_anken 公募案件リサーチ（自動運転）」＝検索WF2 の子セッション（11/11 新設・毎朝/週次 Routine 2本を自己保有・承認待ち）。引き継ぎ未作成。枝として kobo_anken/ 配下へ置く案も可——確定は配置時"
   },
+  "meti_shokubunka": {
+   "expected": [
+    "（kobo_anken/ 内の枝）meti_shokubunka_handover_latest.md"
+   ],
+   "status": "配置済み（kobo_anken/ 内の枝）",
+   "_note": "2026-11-27 登録。[Code] セッション「経産省食文化実証調査 応募書類作成」（11/26 12:58 新設）＝WF3 が経産省「食文化産業の海外需要獲得戦略」案件の申請作業を分離した子。WF3 が 11/26 12:54 に kobo_anken/ へ枝 meti_shokubunka（固定名＋v1・9.3KB）を自力配置済み【Drive実測】。入力待ち＝①引き継ぎ名の選択②質問1〜4③12/2 までに政府電子調達システムへ試しログイン"
+  },
   "nichijo_chosa": {
    "expected": [
     "nichijo_chosa_handover_latest.md"
