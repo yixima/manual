@@ -1,5 +1,5 @@
 {
- "_comment": "承認スキップ設定（.claude/settings.json の permissions.allow）の設置台帳。毎朝の状況ボードが list_repos と突き合わせ、未設置リポジトリを名指しで掲示する（2026-11-02 ユーザー指示：全セッションで承認待ちを撲滅。新リポジトリは自動では反映されないため、この検出網で取りこぼしを防ぐ）。設置はユーザーの2操作（リンク→貼り付け→Commit）。エージェントによる設置は分類器が拒否（Self-Modification／Access Added As A Means・2026-11-02 実測）。【2026-11-12 v2】アーティファクト発行（Artifact・SendUserFile・claude-artifacts 系15件）を許可リストへ追加（ユーザー指示：アーティファクト出力の都度承認で全セッションが停止）。基準はキット v2——v1 設置済みの hojo も差し替えが必要",
+ "_comment": "【2026-11-26 方針転換（ユーザー指示「ドライブ更新の承認もやめさせたい・全セッションで」）】実測3件（11/14〜26：claude-artifacts 発行、Google_Drive Update File×3朝連続）で、コネクタ系の承認は permissions.allow では消えないことが確定（ブランチ側の広域許可下でも再発）。公式仕様（11/26 再取得）：クラウドの最大自動承認は各チャットのモード切替の Auto（Bypass 無し・defaultMode 無視）。以後の本命手順＝各チャットでモードを Auto に（キット v2.2 の手順A0）。許可リストは読み取り系の確認削減として存置。承認スキップ設定（.claude/settings.json の permissions.allow）の設置台帳。毎朝の状況ボードが list_repos と突き合わせ、未設置リポジトリを名指しで掲示する（2026-11-02 ユーザー指示：全セッションで承認待ちを撲滅。新リポジトリは自動では反映されないため、この検出網で取りこぼしを防ぐ）。設置はユーザーの2操作（リンク→貼り付け→Commit）。エージェントによる設置は分類器が拒否（Self-Modification／Access Added As A Means・2026-11-02 実測）。【2026-11-12 v2】アーティファクト発行（Artifact・SendUserFile・claude-artifacts 系15件）を許可リストへ追加（ユーザー指示：アーティファクト出力の都度承認で全セッションが停止）。基準はキット v2——v1 設置済みの hojo も差し替えが必要",
  "repos": {
   "hojo": {
    "status": "設置済み（main=v2／作業ブランチ=広域版）",
