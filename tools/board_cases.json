@@ -171,6 +171,19 @@
    ],
    "_note": "2026-11-12 登録。「kobo_anken 公募案件リサーチ（自動運転）」＝検索WF2 の子セッション（11/11 新設・毎朝/週次 Routine 2本を自己保有・承認待ち）。引き継ぎ未作成。枝として kobo_anken/ 配下へ置く案も可——確定は配置時"
   },
+  "kensaku_wf5": {
+   "expected": [
+    "kensaku_wf5_handover_latest.md"
+   ],
+   "_note": "2026-12-04 登録。[Code] セッション「公募案件検索ワークフロー 5」（12/3 10:31 新設・hojo・main 起点）。main への settings.json/CLAUDE.md 反映後の新セッションで、承認停止なしに公開・保存まで完走した模様＝承認問題の構造修正の検証1例目【未確認・推測：トランスクリプト未読・到達状況から推定】。引き継ぎは自力保存と申告（受け口での固定名は要確認）"
+  },
+  "tokyo_teshigoto": {
+   "expected": [
+    "tokyo_teshigoto_handover_latest.md"
+   ],
+   "status": "未作成",
+   "_note": "2026-12-04 登録。[Code] セッション「東京手仕事事業 次年度検討」（12/3 10:28 新設）。来年度の相談先（都・経営支援課／振興公社）の判断待ち。案件名は仮（ユーザー宣言で確定）"
+  },
   "meti_shokubunka": {
    "expected": [
     "（kobo_anken/ 内の枝）meti_shokubunka_handover_latest.md"
