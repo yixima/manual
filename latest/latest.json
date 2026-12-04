@@ -1,8 +1,8 @@
 {
-  "version": "v64",
-  "issued": "2026年11月11日",
+  "version": "v65",
+  "issued": "2026年12月4日",
   "core_card": "https://raw.githubusercontent.com/yixima/manual/main/latest/L0_core_card.md",
   "all_in_one": "https://raw.githubusercontent.com/yixima/manual/main/latest/manual_all_in_one.md",
-  "sha256_core_card": "7c8fcaba3c47641e",
+  "sha256_core_card": "20559841e80db951",
   "note": "版番号を含まない固定URL。中身だけが更新される。貼り直しは不要。"
 }
