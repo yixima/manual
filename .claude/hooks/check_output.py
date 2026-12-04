@@ -191,6 +191,23 @@ ESCAPE_PHRASE_U = '右側表示の対象外'
 RE_TIMEREF = re.compile(r'(今日|本日|現在|最新|今月|今週|来週|来月|昨日|明日|締切|期限)')
 RE_DATE = re.compile(r'(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}|\d{1,2}月\d{1,2}日|基準[:：]|JST|UTC)')
 
+# R9【型L・v65新設】ユーザー向け本文が英語で書かれている（L1 §2-15／§0-1／関門4。既定の応答言語＝日本語）
+#   実測：v64 で §2-15（応答言語・要約再開直後の照合）と関門項4を条文化したのに、要約再開後などに
+#   英語の本文が再発した（#212 JNTO ほか、複数セッション）。規範（モデルの判断に依存する層）は
+#   確率的に取りこぼすため、§5 の機械強制5項と同格の機械検査を併設する
+#   （ユーザー指示 2026-12-04「二度とこのセッションでも他セッションでも繰り返されないよう完全な改修を」）。
+#   判定：引用・コード（plain で除去）とURLを除いた地の文で、ASCII英字が十分多い（>=200）のに、
+#   かな（ひらがな・カタカナ）がその1/10未満＝英語で書かれている。**かなを多く含む日本語本文は
+#   AND 条件により決して落ちない**（コード・ツール出力・引用・URL・固有名詞の英語は除外済み。
+#   英語本文に日本語の状態行を1行足しただけでは、比率判定で救われない）。
+RE_URL = re.compile(r'https?://\S+')
+
+def is_english_body(msg):
+    body = RE_URL.sub(' ', plain(msg))
+    ascii_letters = sum(1 for c in body if ('a' <= c <= 'z') or ('A' <= c <= 'Z'))
+    kana = sum(1 for c in body if '぀' <= c <= 'ヿ')
+    return ascii_letters >= 200 and kana * 10 < ascii_letters
+
 def evaluate(msg, cfg, cwd='.', session='x'):
     """違反の一覧と、契約の充足状況を返す。"""
     r = cfg.get("rules", {})
@@ -236,6 +253,10 @@ def evaluate(msg, cfg, cwd='.', session='x'):
     if r.get("undated_time_reference", True) and RE_TIMEREF.search(plain(msg)) and not RE_DATE.search(msg) and len(msg) > 300:
         viol.append(("型K", "「今日」「現在」「最新」など日時に依存する記述があるが、基準となる日付が書かれていない。"
                             "毎ターン注入される現在日時を基準にし、本文に基準日を明記する（§3-7）。"))
+    if r.get("english_body", True) and is_english_body(msg):
+        viol.append(("型L", "ユーザー向けの本文が英語で書かれている。**本文（報告・説明・質問）は指定言語＝日本語で書く**"
+                            "——コード・ツール出力・引用・URL・固有名詞の英語は可。会話の要約・圧縮からの再開直後は"
+                            "とくに応答言語を確かめ直す（§2-15／§0-1／関門4。v64 の条文化後も再発したため v65 で機械検査を新設）。"))
     if r.get("file_without_artifact", True) and RE_DELIVER.search(plain(msg)) \
             and not RE_ARTIFACT_URL.search(msg) and ESCAPE_PHRASE_U not in msg:
         viol.append(("型U", "ファイルを渡す応答なのに、右側ウィンドウで表示できる閲覧ページ（Artifact）の URL が無い。"

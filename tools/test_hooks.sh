@@ -148,6 +148,16 @@ rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-t
 tmcb=$(python3 -c "print('貼り付け用の文章を下に示します。'*30 + chr(10) + chr(96)*3 + chr(10) + '自動で最新に保つ。期限を守る。' + chr(10) + chr(96)*3)")
 chk "【型K】コードブロック内の日時語では発火しない（誤検知の回帰）" 0 "$(run "$(J "$tmcb")")"
 rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
+# 【型L・v65新設】ユーザー向け本文が英語なら差し戻す（v64 §2-15・関門4 の条文化後も再発・ユーザー指示 2026-12-04）
+el=$(python3 -c "print('This is the final report. '*12 + 'The task is complete and nothing further is needed.')")
+run_err "$(J "$el")" | grep -q '型L' && chk "【型L】本文が英語なら型Lで差し戻す" 0 0 || chk "【型L】本文が英語なら型Lで差し戻す" 0 1
+rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
+elok=$(python3 -c "print('この手順では Artifact を publish_version で発行します。'*20 + '— 状態：完了　次：不要')")
+chk "【型L】英語の固有名詞を多く含む日本語本文は通す（誤検知の予防）" 0 "$(run "$(J "$elok")")"
+rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
+elcode=$(python3 -c "print('下記のコマンドを実行してください。'*20 + chr(10) + chr(96)*3 + chr(10) + 'git commit -m \"a long english command line inside a fenced code block that must be stripped by plain before counting\" && echo finished deploying the service now' + chr(10) + chr(96)*3 + chr(10) + '— 状態：完了　次：不要')")
+chk "【型L】コード/ツール出力の英語では発火しない（誤検知の回帰）" 0 "$(run "$(J "$elcode")")"
+rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
 r1=$(run "$(J 'これから実装に着手します。')"); r2=$(run "$(J 'これから実装に着手します。')")
 chk "同一応答の差し戻しは1回まで（無限ループ防止）" "2 0" "$r1 $r2"
 rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
