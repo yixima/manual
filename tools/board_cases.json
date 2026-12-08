@@ -5,7 +5,7 @@
    "expected": [
     "manual_handover_latest.md"
    ],
-   "_note": "2026-10-08 固定名を最新化（9/3版は manual_handover_20260903_v1.md に改名して履歴保持）。全量原本2本はユーザー保管（10/6 添付170KB・9/25 添付2.1MB）"
+   "_note": "2026-10-08 固定名を最新化（9/3版は manual_handover_20260903_v1.md に改名して履歴保持）。全量原本2本はユーザー保管（10/6 添付170KB・9/25 添付2.1MB）。【2026-12-08 更新】v65発行〜英語再発事故までのセッションを引き継ぎ化（make_handover --auto・265KB・会話原文入り・4検査通過）。版 manual_handover_20261208_v1.md を追加し、固定名 manual_handover_latest.md を同内容へ更新（旧 latest=10/19・7KB は manual_handover_20261019_prevlatest.md へ改名して保存・R1 遵守／R3：版番号付き同内容の存在を指紋確認後に固定名更新）。次セッションの最初の一手＝v66（応答言語の日本語ルールをL0最上位へ格上げ）の発行可否をユーザーに確認"
   },
   "kobo_anken": {
    "expected": [
