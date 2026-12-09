@@ -138,6 +138,10 @@ rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-t
 jok=$(python3 -c "print('詳しい説明。'*60 + 'フック（＝条件が満たされたら自動で動く小さなプログラム）を使います。')")
 chk "【型J】説明を添えれば通す" 0 "$(run "$(J "$jok")")"
 rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
+# 型J の指摘には「使った箇所」の引用が入る（ユーザー指摘 2026-12-09：用語だけの補足では、どこの話か探せない）
+jctx=$(J "$jarg" | python3 .claude/hooks/check_output.py 2>&1 >/dev/null)
+echo "$jctx" | grep -q 'フック（使った箇所：『フックを使って強制します。』' && chk "【型J】指摘に、用語を使った箇所の引用が入る" 0 0 || chk "【型J】指摘に、用語を使った箇所の引用が入る" 0 1
+rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
 tm=$(python3 -c "print('詳しい説明。'*60 + '本日の時点で最新の状況です。')")
 chk "【型K】日時に依存する記述に基準日が無ければ差し戻す" 2 "$(run "$(J "$tm")")"
 rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
@@ -205,6 +209,14 @@ chk "壊れた入力でも止まらない（異常系）" 0 "$(echo 'not json' |
 rm -r "$HW"
 
 echo "── guard_delivery.py ──"
+# ── guard_trigger：トリガーの発火で新しいセッションを作る事故を止める（実測 2026-12-09・8件発生）
+gt() { echo "$1" | env -u CLAUDE_ALLOW_FIRE_TRIGGER ${2:-} python3 .claude/hooks/guard_trigger.py 2>/dev/null | python3 -c "import json,sys;s=sys.stdin.read();print(json.loads(s)['hookSpecificOutput']['permissionDecision'] if s.strip() else 'allow')"; }
+[ "$(gt '{"tool_name":"mcp__claude-code-remote__fire_trigger","tool_input":{"trigger_id":"trig_x"}}')" = deny ] && chk "【trigger】fire_trigger は止める" 0 0 || chk "【trigger】fire_trigger は止める" 0 1
+[ "$(gt '{"tool_name":"mcp__claude-code-remote__fire_trigger","tool_input":{"trigger_id":"trig_x"}}' CLAUDE_ALLOW_FIRE_TRIGGER=1)" = allow ] && chk "【trigger】ユーザーが明示した発火（環境変数）は通す" 0 0 || chk "【trigger】ユーザーが明示した発火（環境変数）は通す" 0 1
+[ "$(gt '{"tool_name":"mcp__claude-code-remote__create_trigger","tool_input":{"name":"manual-v66-notify-x","prompt":"更新通知"}}')" = deny ] && chk "【trigger】スケジュール無しの通知トリガーは作らせない" 0 0 || chk "【trigger】スケジュール無しの通知トリガーは作らせない" 0 1
+[ "$(gt '{"tool_name":"mcp__claude-code-remote__create_trigger","tool_input":{"name":"board-daily","prompt":"状況ボードを更新","cron_expression":"17 22 * * *"}}')" = allow ] && chk "【trigger】定期実行のトリガーは通す（誤検知の回帰）" 0 0 || chk "【trigger】定期実行のトリガーは通す（誤検知の回帰）" 0 1
+[ "$(gt 'これはJSONではない')" = allow ] && chk "【trigger】壊れた入力では止めない（異常系）" 0 0 || chk "【trigger】壊れた入力では止めない（異常系）" 0 1
+
 g() { echo "$1" | python3 .claude/hooks/guard_delivery.py 2>/dev/null; }
 d() { g "$1" | python3 -c "import json,sys;s=sys.stdin.read();print(json.loads(s)['hookSpecificOutput']['permissionDecision'] if s.strip() else 'allow')"; }
 chk "§7-11 納品物の非ASCII名を拒否" "deny" "$(d '{"tool_name":"Write","tool_input":{"file_path":"dist/提案書_v1.md"}}')"
@@ -309,7 +321,7 @@ git -C "$AU/repo" -c user.email=t@t -c user.name=t commit -qm t >/dev/null 2>&1
 # origin/main を直接作る（ネットワークに依存させない）
 git -C "$AU/repo" update-ref refs/remotes/origin/main HEAD
 # 導入済みのフックを「古い状態」にしておく
-for f in inject_gate check_output guard_delivery auto_update manual_sync handover_receipt; do
+for f in inject_gate check_output guard_delivery guard_trigger auto_update manual_sync handover_receipt; do
   printf '# ふるいフック\n' > "$AU/home/.claude/hooks/manual/$f.py"
 done
 out=$(echo '{}' | HOME="$AU/home" CLAUDE_MANUAL_REPO="$AU/repo" python3 .claude/hooks/auto_update.py 2>&1)
