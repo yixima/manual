@@ -41,6 +41,15 @@
             "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_delivery.py"
           }
         ]
+      },
+      {
+        "matcher": "mcp__claude-code-remote__fire_trigger|mcp__claude-code-remote__create_trigger",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_trigger.py"
+          }
+        ]
       }
     ],
     "SessionStart": [

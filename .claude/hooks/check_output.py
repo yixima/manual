@@ -147,6 +147,23 @@ def jargon_terms(cwd):
             continue
     return []
 
+def term_context(msg, term, width=24):
+    """用語が最初に出た「文」を、1行の引用として返す（型J の指摘で「どこで使ったか」を示す）。
+    文（。！？・改行で区切る）が長ければ、用語の前後 width 字に詰める。"""
+    i = msg.find(term)
+    if i < 0:
+        return term
+    a = max(msg.rfind(c, 0, i) for c in '。！？\n') + 1
+    ends = [j for j in (msg.find(c, i) for c in '。！？\n') if j >= 0]
+    b = min(ends) + 1 if ends else len(msg)
+    pre, post = '', ''
+    if i - a > width:
+        a, pre = i - width, '…'
+    if b - (i + len(term)) > width:
+        b, post = i + len(term) + width, '…'
+    seg = re.sub(r'\s+', ' ', msg[a:b]).replace('『', '「').replace('』', '」').strip()
+    return pre + seg + post
+
 def unexplained(msg, term):
     """その用語が、この応答の中で一度も説明されずに使われていれば True。"""
     for m in re.finditer(re.escape(term), msg):
@@ -241,9 +258,11 @@ def evaluate(msg, cfg, cwd='.', session='x'):
         if new:
             add_seen(cwd, session, [t for t in jargon_terms(cwd) if t in msg])
             viol.append(("型J", "このセッションで初めて使う専門用語に、意味の説明が無い："
-                                + "／".join(new[:5])
+                                + "／".join(f"{t}（使った箇所：『{term_context(msg, t)}』）" for t in new[:5])
                                 + "。初出時に1行で意味を書く。例「フック（＝条件が満たされたら自動で動く"
-                                  "小さなプログラム）」（§2-13）。"))
+                                  "小さなプログラム）」（§2-13）。**補足で説明するときは、用語だけを並べず、"
+                                  "上の『使った箇所』を引用して「『…〇〇…』の〇〇とは…」の形で書く**——"
+                                  "用語だけの補足は、読み手がどこの話か探せない（ユーザー指摘 2026-12-09）。"))
         else:
             add_seen(cwd, session, [t for t in jargon_terms(cwd) if t in msg])
     # 型K は plain(msg)（＝引用・コード・鉤括弧を除いた地の文）だけを見る。
