@@ -216,7 +216,14 @@
     "furusato_nozei_handover_latest.md"
    ],
    "status": "未作成",
-   "_note": "2026-12-11 登録（到着を待たない規則）。[Code] セッション「ふるさと納税限度額の確認」（session_017F3Edc78qgygWgTGTupNgf・2026-12-10 新設）。個人情報を含むため push の可否（A=push しない／B=伏せ版）をユーザーに確認中＝BLOCKED。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）"
+   "_note": "2026-12-11 登録（到着を待たない規則）。[Code] セッション「ふるさと納税限度額の確認」→【2026-12-11 改名】「日常の質問02」（session_017F3Edc78qgygWgTGTupNgf・2026-12-10 新設）。個人情報を含むため push の可否（A=しない／B=伏せ版／C=そのまま）をユーザーに確認中＝BLOCKED。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）"
+  },
+  "dentou_kougei_hojo": {
+   "expected": [
+    "dentou_kougei_hojo_handover_latest.md"
+   ],
+   "status": "未作成",
+   "_note": "2026-12-12 登録（到着を待たない規則）。[Code] セッション「伝統的工芸品産業支援補助金」（session_017F3Edf9cVs7Tu9SszHZoPD・2026-12-11 新設・hojo系）。組合・個社の申請候補一覧を作成（docs/dentou_hojo_kouho_list.md・push f429251）、最初に声をかける先の判断待ち＝BLOCKED。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）"
   }
  }
 }
