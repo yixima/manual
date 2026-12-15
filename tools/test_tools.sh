@@ -327,6 +327,12 @@ chk "latest.json に版と取得先が入っている" 0 $?
 grep -q "マニュアル更新" dist/bootloader.md && chk "更新用の発動キーワードが載っている" 0 0 || chk "更新用の発動キーワードが載っている" 0 1
 grep -q "関門" dist/bootloader.md && chk "取得失敗時のフォールバックが載っている" 0 0 || chk "取得失敗時のフォールバックが載っている" 0 1
 [ "$(wc -l < dist/bootloader.md)" -lt 80 ] && chk "ブートローダーが80行未満（貼りやすさ）" 0 0 || chk "ブートローダーが80行未満（貼りやすさ）" 0 1
+# 第3経路（実測 2026-12-15：claude.ai の取得ツールが設定欄のURL・?t= 付きURLを拒否し、全セッションが最小セットへ落ちた）。
+# full・mini の両方に Google ドライブの写しの読み方が入っており、latest.json が貼付版番号を公開していることを確かめる。
+for f in dist/bootloader.md dist/bootloader_mini.md; do
+  grep -q 'manual_dist_L0_core_card_v' "$f" && chk "起動文に Google ドライブの写し（第3経路）がある：$f" 0 0 || chk "起動文に Google ドライブの写し（第3経路）がある：$f" 0 1
+done
+python3 -c "import json,sys;d=json.load(open('latest/latest.json'));b=open('dist/bootloader.md',encoding='utf-8').readline();sys.exit(0 if d.get('bootloader') and d['bootloader'] in b else 1)" && chk "latest.json の bootloader が起動文の貼付版番号と一致" 0 0 || chk "latest.json の bootloader が起動文の貼付版番号と一致" 0 1
 # 貼付版番号（v65）：full と mini の1行目に同じ BL-n が入り、再ビルドで番号が勝手に進まない
 BL_F=$(head -1 dist/bootloader.md | grep -o 'BL-[0-9]*'); BL_M=$(head -1 dist/bootloader_mini.md | grep -o 'BL-[0-9]*')
 [ -n "$BL_F" ] && [ "$BL_F" = "$BL_M" ] && chk "貼付版番号が full と mini で一致（$BL_F）" 0 0 || chk "貼付版番号が full と mini で一致" 0 1
