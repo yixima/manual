@@ -213,6 +213,7 @@ ESCAPE_PHRASE_U = '右側表示の対象外'
 RE_UI_PLACE = re.compile(r'(設定|メニュー|画面)(の|にある|から|内の)?[^。\n]{0,40}(欄|項目|タブ|ページ)')
 ESCAPE_PHRASE_V = '画面案内の対象外'
 RE_UI_ACT = re.compile(r'(貼|押|開|選|入力|クリック|探)')
+RE_UI_NOACT = re.compile(r'(必要は?ありません|必要はない|不要|しなくて(よい|いい|大丈夫))')
 
 def vague_ui_navigation(msg):
     if ESCAPE_PHRASE_V in msg:
@@ -220,7 +221,8 @@ def vague_ui_navigation(msg):
     # 操作を求める文（貼る・押す・開く・選ぶ・入力・クリック・探す）の中で場所を指したときだけ数える。
     # 実測 2026-12-15 誤検知：「お客様の設定欄の中身は、このセッションからは見えません」（説明文）で発火した。
     sents = re.split(r'[。！？\n]', plain(msg))
-    if not any(RE_UI_PLACE.search(t) and RE_UI_ACT.search(t) for t in sents):
+    # 実測 2026-12-15 誤検知②：「設定欄の起動文を貼り直す必要はありません」（操作が不要という報告）で発火した。
+    if not any(RE_UI_PLACE.search(t) and RE_UI_ACT.search(t) and not RE_UI_NOACT.search(t) for t in sents):
         return False
     has_path = msg.count('→') >= 2 or len(re.findall(r'押', msg)) >= 2
     has_source = bool(re.search(r'(https?://\S+|出典)', msg))
