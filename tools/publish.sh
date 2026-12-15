@@ -78,4 +78,20 @@ for i in $(seq 1 10); do
 done
 [ -n "$ok_mirror" ] || { echo "[中止] 鏡が $WANT を返さない。パージの失敗か、鏡側の障害。主経路は $WANT を配信済み。" >&2; exit 1; }
 echo "  配布の版: $WANT（latest.json の指紋が主=${ok_main}回目・鏡=パージ後${ok_mirror}回目で一致）"
+
+# 本体（L0）も、両経路で「3回続けて」指紋が一致するまで確かめる。
+# 実測 2026-12-15：①latest.json は新しいのに、主経路の L0 本体は数分間 旧版を返した（ファイルごとに保存期間が別）
+# ②鏡は配信拠点ごとに更新がずれ、1回一致しても次の取得で旧版が返った。1回の一致は「配布できた」ことの証明にならない。
+LSHA=$(sha256sum latest/L0_core_card.md | cut -c1-64)
+for base in "https://raw.githubusercontent.com/yixima/manual/main/latest" "https://cdn.jsdelivr.net/gh/yixima/manual@main/latest"; do
+  run=0; okl=""
+  for i in $(seq 1 40); do
+    G=$(curl -s --max-time 20 "$base/L0_core_card.md?t=$(date +%s%N)" | sha256sum | cut -c1-64)
+    if [ "$G" = "$LSHA" ]; then run=$((run+1)); else run=0; fi
+    [ $run -ge 3 ] && { okl=$i; break; }
+    sleep 10
+  done
+  if [ -n "$okl" ]; then echo "  本体 L0: $base → 3回連続で一致（${okl}回目）"
+  else echo "[注意] 本体 L0 が $base でまだ揃わない（約7分待った）。版情報は配信済み。時間をおいて再確認すること。" >&2; exit 4; fi
+done
 exit 0
