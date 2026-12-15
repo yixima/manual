@@ -224,6 +224,13 @@
    ],
    "status": "未作成",
    "_note": "2026-12-12 登録（到着を待たない規則）。[Code] セッション「伝統的工芸品産業支援補助金」（session_017F3Edf9cVs7Tu9SszHZoPD・2026-12-11 新設・hojo系）。組合・個社の申請候補一覧を作成（docs/dentou_hojo_kouho_list.md・push f429251）、最初に声をかける先の判断待ち＝BLOCKED。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）"
+  },
+  "jetro_handson": {
+   "expected": [
+    "（kobo_anken/jetro_handson/ 内）jetro_handson_handover_latest.md"
+   ],
+   "status": "未作成",
+   "_note": "2026-12-16 登録（到着を待たない規則）。[Code] セッション「JETRO ハンズオン」（session_017F3EdfKN7zD8qfKTDK4Zbp・2026-12-15 新設・hojo）。経歴書を作成中、Drive の claude_handover/kobo_anken/jetro_handson/ に完成版を置く方針の可否を確認中＝BLOCKED。v67 適用済みと申告。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）"
   }
  }
 }
