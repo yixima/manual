@@ -66,8 +66,15 @@ for i in $(seq 1 10); do
   sleep 8
   GOTM=$(curl -s --max-time 20 "https://cdn.jsdelivr.net/gh/yixima/manual@main/latest/latest.json?t=$(date +%s%N)" | sha256sum | cut -c1-64)
   [ "$GOTM" = "$WSHA" ] && { ok_mirror=$i; break; }
+  # パージの連打は jsDelivr の利用制限（throttled・約1時間）を招く（実測 2026-12-15：1日3回の発行で制限にかかった）。
+  # 制限中なら待っても無駄なので、理由を明示して打ち切る。
+  PR=$(curl -s --max-time 20 "https://purge.jsdelivr.net/gh/yixima/manual@main/latest/latest.json" || true)
+  if echo "$PR" | grep -q '"throttled": *true'; then
+    RS=$(echo "$PR" | python3 -c "import json,sys;d=json.load(sys.stdin);print(max(v.get('throttlingReset',0) for v in d.get('paths',{}).values()))" 2>/dev/null || echo '?')
+    echo "[注意] 鏡のパージが利用制限中（あと約${RS}秒）。主経路は配信済み。鏡は制限解除後に再パージするか、自然更新を待つ。" >&2
+    exit 3
+  fi
   echo "  鏡の latest.json はまだ古い（指紋不一致）。再パージして待つ…"
-  curl -s --max-time 20 "https://purge.jsdelivr.net/gh/yixima/manual@main/latest/latest.json" > /dev/null || true
 done
 [ -n "$ok_mirror" ] || { echo "[中止] 鏡が $WANT を返さない。パージの失敗か、鏡側の障害。主経路は $WANT を配信済み。" >&2; exit 1; }
 echo "  配布の版: $WANT（latest.json の指紋が主=${ok_main}回目・鏡=パージ後${ok_mirror}回目で一致）"
