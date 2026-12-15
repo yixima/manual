@@ -1,10 +1,16 @@
 {
-  "version": "v66",
+  "version": "v67",
   "issued": "2026年12月15日",
   "core_card": "https://raw.githubusercontent.com/yixima/manual/main/latest/L0_core_card.md",
   "all_in_one": "https://raw.githubusercontent.com/yixima/manual/main/latest/manual_all_in_one.md",
-  "sha256_core_card": "46757c5355cdd6f6",
+  "sha256_core_card": "d2d2e93c3789f26b",
   "note": "版番号を含まない固定URL。中身だけが更新される。マニュアルの貼り直しは不要（起動文は bootloader の番号が上がったときだけ貼り直す）。",
-  "drive_copy": "Google ドライブ claude_manual/manual_dist_L0_core_card_v66.md（URL を取得できない環境の第3経路）",
+  "manager_session": {
+    "title": "マニュアル 02",
+    "session_id": "session_017F3EdbJ8bH9jDeAgsoHYGr",
+    "how": "[Code] は send_message（priority later）。ユーザーの注意は、送るもの・送らないものを見せてユーザーに伺い、承認された分だけを送る（L1 §0-4）"
+  },
+  "feedback_inbox": "Google ドライブ claude_manual_feedback_inbox/（[Chat][Cowork] の送り先。1件1ファイル・平文・題名 feedback_<日付>_<半角の案件名>.md）",
+  "drive_copy": "Google ドライブ claude_manual/manual_dist_L0_core_card_v67.md（URL を取得できない環境の第3経路）",
   "bootloader": "BL-14"
 }

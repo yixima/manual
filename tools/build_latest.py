@@ -60,6 +60,8 @@ def main():
         "all_in_one": f"{BASE}/manual_all_in_one.md",
         "sha256_core_card": hashlib.sha256((L / 'L0_core_card.md').read_bytes()).hexdigest()[:16],
         "note": "版番号を含まない固定URL。中身だけが更新される。マニュアルの貼り直しは不要（起動文は bootloader の番号が上がったときだけ貼り直す）。",
+        "manager_session": {"title": "マニュアル 02", "session_id": "session_017F3EdbJ8bH9jDeAgsoHYGr", "how": "[Code] は send_message（priority later）。ユーザーの注意は、送るもの・送らないものを見せてユーザーに伺い、承認された分だけを送る（L1 §0-4）"},
+        "feedback_inbox": "Google ドライブ claude_manual_feedback_inbox/（[Chat][Cowork] の送り先。1件1ファイル・平文・題名 feedback_<日付>_<半角の案件名>.md）",
         "drive_copy": "Google ドライブ claude_manual/manual_dist_L0_core_card_" + ver + ".md（URL を取得できない環境の第3経路）",
     }
     (L / 'latest.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding='utf-8')
