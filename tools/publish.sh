@@ -41,16 +41,18 @@ for f in latest.json L0_core_card.md manual_all_in_one.md; do
   [ "$code" = "200" ] || { echo "[中止] 配布URLが取得できない" >&2; exit 1; }
 done
 WANT=$(python3 -c "import json;print(json.load(open('latest/latest.json'))['version'])")
+# 照合は版番号ではなく latest.json 全体の指紋で行う（実測 2026-12-15：版を上げない変更〔起動文 BL-14〕で、
+# 配布URLが古い latest.json を返しているのに「v65 で一致」と合格させた。版番号の照合は、版を上げない発行を検出できない）。
+WSHA=$(sha256sum latest/latest.json | cut -c1-64)
 ok_main=""
-for i in $(seq 1 15); do
-  GOT=$(curl -s --max-time 20 "https://raw.githubusercontent.com/yixima/manual/main/latest/latest.json?t=$(date +%s%N)" \
-    | python3 -c "import json,sys;print(json.load(sys.stdin).get('version',''))" 2>/dev/null || true)
-  [ "$GOT" = "$WANT" ] && { ok_main=$i; break; }
-  echo "  主経路はまだ「$GOT」（期待 $WANT）。反映を待つ…"
+for i in $(seq 1 30); do   # raw は max-age=300 のため、最大約7.5分待つ
+  GOT=$(curl -s --max-time 20 "https://raw.githubusercontent.com/yixima/manual/main/latest/latest.json?t=$(date +%s%N)" | sha256sum | cut -c1-64)
+  [ "$GOT" = "$WSHA" ] && { ok_main=$i; break; }
+  echo "  主経路の latest.json はまだ古い（指紋不一致）。反映を待つ…"
   sleep 15
 done
 [ -n "$ok_main" ] || { echo "[中止] 主経路が $WANT を返さない。公開に失敗している可能性。" >&2; exit 1; }
-echo "  主経路の版: $WANT（${ok_main}回目の確認で一致）"
+echo "  主経路の版: $WANT（latest.json の指紋が手元と一致・${ok_main}回目）"
 
 # 鏡は主が新版になったあとでパージする（パージAPI＝キャッシュの即時削除。放置すると最大12時間遅れる）。
 # パージ自体の失敗は公開の失敗ではない（鏡は自然にも更新される）ため、確認失敗時のみ中止する。
@@ -62,12 +64,11 @@ done
 ok_mirror=""
 for i in $(seq 1 10); do
   sleep 8
-  GOTM=$(curl -s --max-time 20 "https://cdn.jsdelivr.net/gh/yixima/manual@main/latest/latest.json?t=$(date +%s%N)" \
-    | python3 -c "import json,sys;print(json.load(sys.stdin).get('version',''))" 2>/dev/null || true)
-  [ "$GOTM" = "$WANT" ] && { ok_mirror=$i; break; }
-  echo "  鏡はまだ「$GOTM」（期待 $WANT）。再パージして待つ…"
+  GOTM=$(curl -s --max-time 20 "https://cdn.jsdelivr.net/gh/yixima/manual@main/latest/latest.json?t=$(date +%s%N)" | sha256sum | cut -c1-64)
+  [ "$GOTM" = "$WSHA" ] && { ok_mirror=$i; break; }
+  echo "  鏡の latest.json はまだ古い（指紋不一致）。再パージして待つ…"
   curl -s --max-time 20 "https://purge.jsdelivr.net/gh/yixima/manual@main/latest/latest.json" > /dev/null || true
 done
 [ -n "$ok_mirror" ] || { echo "[中止] 鏡が $WANT を返さない。パージの失敗か、鏡側の障害。主経路は $WANT を配信済み。" >&2; exit 1; }
-echo "  配布の版: $WANT（主=${ok_main}回目・鏡=パージ後${ok_mirror}回目の確認で一致）"
+echo "  配布の版: $WANT（latest.json の指紋が主=${ok_main}回目・鏡=パージ後${ok_mirror}回目で一致）"
 exit 0
