@@ -204,6 +204,22 @@ RE_DELIVER = re.compile(r'(添付しました|添付します|お渡ししまし
 RE_ARTIFACT_URL = re.compile(r'claude\.ai/(artifact|public/artifacts)/')
 ESCAPE_PHRASE_U = '右側表示の対象外'
 
+# R10【型V】画面操作の案内が「設定のどこか」で止まっている（L1 §2-13／§2-14／L0 §5.5「相手がその場で実行できるか」）
+#   実測 2026-12-15：起動文の貼り替えを「claude.ai の『設定』にある個人設定の欄」とだけ案内し、
+#   ユーザーから「設定のどこですか？」「横着な案内の仕方をしないように」と差し戻された。
+#   条文（§5.5「案内は相手がその場で実行できるかで判定する」）はあったが、画面の経路を確かめずに書いた。
+#   判定：地の文に画面上の場所（設定・メニュー・画面 …の欄・項目・タブ）を指す語があるのに、
+#   押す順の経路（「→」2つ以上、または「押す」2回以上）か出典（公式ヘルプURL・「出典」）のどちらかが欠けている。
+RE_UI_PLACE = re.compile(r'(設定|メニュー|画面)(の|にある|から|内の)?[^。\n]{0,40}(欄|項目|タブ|ページ)')
+ESCAPE_PHRASE_V = '画面案内の対象外'
+
+def vague_ui_navigation(msg):
+    if ESCAPE_PHRASE_V in msg or not RE_UI_PLACE.search(plain(msg)):
+        return False
+    has_path = msg.count('→') >= 2 or len(re.findall(r'押', msg)) >= 2
+    has_source = bool(re.search(r'(https?://\S+|出典)', msg))
+    return not (has_path and has_source)
+
 # R6【型K】日時に依存する記述に基準日が無い（L1 §3-7）
 RE_TIMEREF = re.compile(r'(今日|本日|現在|最新|今月|今週|来週|来月|昨日|明日|締切|期限)')
 RE_DATE = re.compile(r'(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}|\d{1,2}月\d{1,2}日|基準[:：]|JST|UTC)')
@@ -289,6 +305,12 @@ def evaluate(msg, cfg, cwd='.', session='x'):
                             "①その裏取りを先に済ませる、②それが無理なら、"
                             f"「{ESCAPE_PHRASE}」理由を本文に明記する——のいずれかを行うこと。"
                             "**未確認の印は「次へ進んでよい理由」ではなく「進んではいけない印」である**（§3-2／§12-1）。"))
+    if r.get("vague_ui_navigation", True) and vague_ui_navigation(msg):
+        viol.append(("型V", "画面の場所を案内しているが、押す順の経路か出典が無い。"
+                            "**画面操作の案内は、①公式ヘルプ等で経路を確かめ、②押す順にボタン名を1つずつ並べ"
+                            "（例：左下の頭文字 → 設定 → Your Claude）、③目印（いま欄に入っている文章の冒頭など）を添え、"
+                            "④出典URLを付ける。**「設定にある〜の欄」で止めない（§2-13／§2-14／L0 §5.5。実測 2026-12-15）。"
+                            f"画面操作ではない語の一致なら「{ESCAPE_PHRASE_V}」と本文に明記すること。"))
     contract = {
         "has_label": bool(re.search(r'【(確認済|未確認・推測|不明)】', msg)),
         "has_state_line": bool(RE_STATE.search(msg)),
