@@ -173,3 +173,4 @@
 - 原因：両セッションの記録（control_request）で、確認の理由が `decision_reason_rule_source: "mcpServerPolicy"` と記録されていた。これはリポジトリの許可リストではなく、claude.ai のコネクタ側で道具ごとに決める許可設定であり、こちらが優先される。
 - 恒久策：ユーザーが https://claude.ai/customize/connectors で Google Drive を開き、道具ごとの許可設定で Update File（必要なら Create File・Copy File も）を「常に許可」にする。組織の管理者が上限を決めている場合は、この選択肢が出ない。
 - マニュアルへの提案：§5.6（引き継ぎの受け口）か §8 に「Drive への保存で確認が繰り返し出るときは、リポジトリの許可リストではなく、コネクタ側の道具ごとの許可設定を直す」を1行加える候補とする。
+- 効果の実測（2026-12-15 17:57 JST）：ユーザーがコネクタ側の設定を変えた直後に、管理セッションで試験ファイル `permission_check_20261215.md` を作成（create_file）し、説明欄を書き換えた（update_file）。どちらも確認画面なしで成功した。このセッションの記録にも、許可を求める要求（control_request）は直近40件に1件も無かった。
