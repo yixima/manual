@@ -1,94 +1,142 @@
 {
- "updated": "2026-12-15T19:50Z（巡回 2026-12-16 04:44 JST）",
+ "updated": "2026-12-16T19:50Z（巡回 2026-12-17 04:43 JST）",
  "note": "各セッションで最後に読んだイベントID。次の巡回はこの後だけを読む（list_events の after_id）。",
  "sessions": {
-  "session_017F3EdfKN7zD8qfKTDK4Zbp": "bbf8931a-7a32-4213-b360-89dde1c2e52b",
+  "session_017F3EdfKN7zD8qfKTDK4Zbp": {
+   "last_id": "35d826eb-54a7-424f-9b70-fa4491e6043d",
+   "read_until": "2026-12-16T19:45Z"
+  },
   "session_017F3Edf9cVs7Tu9SszHZoPD": {
-   "last_id": "2d648605-734d-44b7-a17d-2f158ba0cf35",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "4918512c-1537-434c-a0b2-aea8f4fa18fe",
+   "read_until": "2026-12-16T19:45Z"
   },
-  "session_017F3Edc78qgygWgTGTupNgf": "a0d613ed-6a0e-4ccf-9014-a2c5b535b1e8",
+  "session_017F3Edc78qgygWgTGTupNgf": {
+   "last_id": "8d4ca6ef-01e2-4345-91ac-408f9f2e2905",
+   "read_until": "2026-12-16T19:45Z"
+  },
   "session_017F3EdfUhwuujthtSCbBQMS": {
-   "last_id": "62f55aff-c661-47c2-a718-2a6c41ba6ceb",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "89ad2a51-fdde-4b18-a8b0-b0b0b906e29e",
+   "read_until": "2026-12-16T19:45Z"
   },
-  "session_017F3EdcC6UvQSn9gx4rXRau": "1367ca2f-0cde-4abb-b74c-f0a807f6300e",
+  "session_017F3EdcC6UvQSn9gx4rXRau": {
+   "last_id": "c2dff16e-373b-4c9d-b5e9-6351ad3674de",
+   "read_until": "2026-12-16T19:45Z"
+  },
   "session_017F3EdfUhwuVWR8Vp6GRjHp": {
-   "last_id": "b674e219-6f22-428a-a4b6-78ef36460dc2",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "961c8502-f398-4cdd-bf77-7cd164fd3689",
+   "read_until": "2026-12-16T19:45Z"
   },
-  "session_017F3Edc7o1x8Ph44Jo9kXeY": "b6d4ace7-50e2-4e1d-a684-685969056d89",
-  "session_017F3EdfapZLB5oCiPbuMSpR": "91ead2a1-db53-4428-9a50-ba5a6ae6e9ab",
+  "session_017F3Edc7o1x8Ph44Jo9kXeY": {
+   "last_id": "ccae0cf2-20b3-4ecc-9280-ee26a5d975c9",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_017F3EdfapZLB5oCiPbuMSpR": {
+   "last_id": "99933e1d-5f13-46cc-9d19-7e95001c5a71",
+   "read_until": "2026-12-16T19:45Z"
+  },
   "session_017F3EdeWx7Ejx7V3LDKmrHz": {
-   "last_id": "401ce192-b342-4ee4-86f5-9c5134bc243f",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "6cbce3ee-4dec-4f8c-9e27-9ce6adce9d16",
+   "read_until": "2026-12-16T19:45Z"
   },
-  "session_017F3EdcC12utXhayk46E1uV": "5f112faf-84f6-4e70-8c89-ed482a260324",
-  "session_017F3EddJxmPEcbDHV762ihi": "170c1cc2-15a6-4959-820d-7e9f31d0b700",
-  "session_017F3EdcFZbWHigbRrkYzHxM": "148085db-5d8b-40b0-bc49-ce21d9de8162",
-  "session_017F3EddViRPqxvBVGdCFekn": "47d8508a-45bd-496d-9e21-90d4e70b36ab",
-  "session_017F3Eddwt215qPbbwSEGTMK": "01a5a4dc-ecd3-44df-a155-d99aea72375e",
-  "session_017F3Edcn5tcEKF5eMuui5k7": "d664719c-3ed5-4183-9074-dad115a1b65f",
-  "session_017F3Edb4cVyYpPcNxhUboN8": "0158e9e0-2cf6-4813-9aee-5dd9cce35a65",
-  "session_017F3EdcXS4tuoTvdxqesXak": "91d3faba-6d79-4ae3-bf07-5c2834f209ff",
-  "session_01V8anAwTookfYtfvApj3Vhj": "12f9d3f6-9d4e-417c-b0cb-5bf785c1ee1c",
-  "session_01FA4xBiApPqdnda9WdrfCBT": "5f24e320-638e-4d63-88ab-88ee1275b0ff",
-  "session_01HnqCHcwDNuBaMMTVbUWF7t": "1be8e1f4-d561-418f-925d-72af4061c769",
+  "session_017F3EdcC12utXhayk46E1uV": {
+   "last_id": "e34af9c6-14e3-4ee5-956f-0e738df7a76c",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_017F3EddJxmPEcbDHV762ihi": {
+   "last_id": "34f2f9e6-85d0-425c-82b9-54321cfaf6a4",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_017F3EdcFZbWHigbRrkYzHxM": {
+   "last_id": "189efa67-922d-49e1-b401-a6efdeda6911",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_017F3EddViRPqxvBVGdCFekn": {
+   "last_id": "c8a1f9e1-5adc-4175-bb40-add65bae6523",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_017F3Eddwt215qPbbwSEGTMK": {
+   "last_id": "161822af-702a-4107-b658-f1d5fceb6af4",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_017F3Edcn5tcEKF5eMuui5k7": {
+   "last_id": "b1c95ff1-a7fe-4e57-b07a-83dc6114900a",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_017F3Edb4cVyYpPcNxhUboN8": {
+   "last_id": "ff6e1e97-7e9e-4f8b-9d78-bbefdd72513a",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_017F3EdcXS4tuoTvdxqesXak": {
+   "last_id": "076a61ee-e7b1-4315-976b-77ebabc03b10",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_01V8anAwTookfYtfvApj3Vhj": {
+   "last_id": "5eca44b3-751a-4263-91c0-25b320f8f4ee",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_01FA4xBiApPqdnda9WdrfCBT": {
+   "last_id": "d5f108e8-c10c-4643-86d3-004da17555ff",
+   "read_until": "2026-12-16T19:45Z"
+  },
+  "session_01HnqCHcwDNuBaMMTVbUWF7t": {
+   "last_id": "16875698-d1a0-4c3b-a2ed-092f5eb99027",
+   "read_until": "2026-12-16T19:45Z"
+  },
   "session_01L15jdX7ZmtKNbDL6EgpbN2": {
-   "last_id": "36bf895b-8f61-41f5-b24c-2724bbd97195",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "ee81b6bd-25b0-4446-88cc-85805e90dbee",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01LeYv6y6Ez49QLhKnS2H8c6": {
-   "last_id": "ea20273d-974e-4976-9cb0-0dc5f1b11aa5",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "4e3897e2-8ab4-4773-8b12-bc4320b12c51",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_016egEUHzTdVqCV8tTkpy435": {
-   "last_id": "beaac02a-5712-4119-b981-4ade89b29737",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "6fe2e1b2-1de6-45e9-a9ab-9dce725da35d",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01GPC3c4MXAtqwT9BaCmPt6U": {
-   "last_id": "535cb2e2-6659-4f52-96b9-984b5753fc50",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "8c0694ad-9ab4-4a02-a327-a0b166ae1b98",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01XpbpMbySmz43geKZtT2oKn": {
-   "last_id": "24eb9b35-2d29-4684-801d-ca175920681b",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "5606bb9e-1400-4431-a45e-da8d22cfa729",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_019ehvr69Ccn8aZW18m8Si7K": {
-   "last_id": "4e625624-70dd-4b9d-bbf0-d9e394bad335",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "25c39603-f1aa-4b6c-9fdc-ae3ae7f43856",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01TEQQdPE2cGXpxT2JTYT8ZA": {
-   "last_id": "f7b1b2d1-6f40-41f9-9fbc-aba337c04465",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "d2e02ecc-0a11-4476-bd16-f86baa518730",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01NtYL2cqJcw7bmyZkFScWrw": {
-   "last_id": "6f631d99-7ea1-4958-aa5c-f71ba9acd685",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "0e2a8094-1ace-4b9e-8f74-bdefcecbe3d3",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01T7pui9AQZTzRaQdRZiQ5tm": {
-   "last_id": "d9e9ee76-7768-4d94-b2b8-6685ff325bb1",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "d2678cfe-89b3-45c5-8843-58643c2eb3d7",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01C7Lt5UvUopan8wE8xyaiQX": {
-   "last_id": "25e72a1f-3b64-4eca-832f-0842142398c7",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "27c9ec87-645e-4326-8691-dc2880d2bb2c",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01NWVvLD7NrrFZz7hriXCPMv": {
-   "last_id": "928e30f7-ac2d-45aa-b66b-c6da8bbfac1e",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "08323bd6-f76d-4185-aa22-ef196f9f9e1a",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01KUqgh5njU8RiPqCqkCZcry": {
-   "last_id": "16bfb32a-48d2-4a19-b7dc-c1f6cfaa5da6",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "3b65407d-0275-4ab8-9372-5416c48781df",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01S4fD54p945eVVFNPNwaEWe": {
-   "last_id": "2ef1ccb1-c72a-4c17-a5f1-7eaa6cd1fd54",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "0f43ff76-ce7f-49de-88b8-7235b08fc639",
+   "read_until": "2026-12-16T19:45Z"
   },
   "session_01CXHyDxrqut7p9D9GEGi3vz": {
-   "last_id": "335c12aa-14c8-4406-b6dc-5b9c59964b72",
-   "read_until": "2026-12-15T19:48Z"
+   "last_id": "8cc79479-fcbb-4213-a34d-d13962915004",
+   "read_until": "2026-12-16T19:45Z"
   }
  },
  "backlog": {
