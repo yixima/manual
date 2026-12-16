@@ -222,8 +222,10 @@
    "expected": [
     "dentou_kougei_hojo_handover_latest.md"
    ],
-   "status": "未作成",
-   "_note": "2026-12-12 登録（到着を待たない規則）。[Code] セッション「伝統的工芸品産業支援補助金」（session_017F3Edf9cVs7Tu9SszHZoPD・2026-12-11 新設・hojo系）。組合・個社の申請候補一覧を作成（docs/dentou_hojo_kouho_list.md・push f429251）、最初に声をかける先の判断待ち＝BLOCKED。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）"
+   "status": "配置済み",
+   "_note": "2026-12-12 登録（到着を待たない規則）。[Code] セッション「伝統的工芸品産業支援補助金」（session_017F3Edf9cVs7Tu9SszHZoPD・2026-12-11 新設・hojo系）。組合・個社の申請候補一覧を作成（docs/dentou_hojo_kouho_list.md・push f429251）、最初に声をかける先の判断待ち＝BLOCKED。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）",
+   "latest": "dento_hojokinn_handover_latest.md",
+   "note": "2026-12-17 ボード照合：受け口に dento_hojokinn_handover_latest.md（12/16 08:14・14KB）を実測。前回「未作成」は古い。伝統的工芸品産業支援補助金セッション（session_017F3Edf9cVs7Tu9SszHZoPD）が自分で配置。"
   },
   "jetro_handson": {
    "expected": [
