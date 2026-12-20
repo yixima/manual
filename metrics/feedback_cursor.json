@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-19T19:55Z（巡回 2026-12-20 04:43 JST）",
+ "updated": "2026-12-20T19:50Z（巡回 2026-12-21 04:43 JST）",
  "note": "各セッションで最後に読んだイベントID。次の巡回はこの後だけを読む（list_events の after_id）。",
  "sessions": {
   "session_017F3EdfKN7zD8qfKTDK4Zbp": {
-   "last_id": "f1e9f2a7-0804-455e-9894-e2c7876451e9",
-   "read_until": "2026-12-19T19:45Z"
+   "last_id": "4c37f159-1e78-4c33-bd9f-625127a12345",
+   "read_until": "2026-12-20T19:45Z"
   },
   "session_017F3Edf9cVs7Tu9SszHZoPD": {
    "last_id": "97233734-1dd0-4707-88cd-128e20fa9f40",
@@ -19,8 +19,8 @@
    "read_until": "2026-12-19T19:45Z"
   },
   "session_017F3EdcC6UvQSn9gx4rXRau": {
-   "last_id": "dfeb000f-1ea7-495c-b454-4565c175bec4",
-   "read_until": "2026-12-19T19:45Z"
+   "last_id": "b112f7f4-fc55-4262-a60e-862b56d86139",
+   "read_until": "2026-12-20T19:45Z"
   },
   "session_017F3EdfUhwuVWR8Vp6GRjHp": {
    "last_id": "7b5401e9-9581-41eb-a911-fa30f1d509a8",
@@ -115,12 +115,12 @@
    "read_until": "2026-12-16T19:45Z"
   },
   "session_01T7pui9AQZTzRaQdRZiQ5tm": {
-   "last_id": "3d7902cd-5226-4b2b-872b-615d88b958ca",
-   "read_until": "2026-12-19T19:45Z"
+   "last_id": "b525dcd2-ebe3-44cd-b401-533a45595d19",
+   "read_until": "2026-12-20T19:45Z"
   },
   "session_01C7Lt5UvUopan8wE8xyaiQX": {
-   "last_id": "bc8d2d4d-5675-4063-8926-9bf8e8d4df0c",
-   "read_until": "2026-12-19T19:45Z"
+   "last_id": "e95507b8-ce0f-4873-9c19-ad6d2f64c4f3",
+   "read_until": "2026-12-20T19:45Z"
   },
   "session_01NWVvLD7NrrFZz7hriXCPMv": {
    "last_id": "08323bd6-f76d-4185-aa22-ef196f9f9e1a",
@@ -139,8 +139,8 @@
    "read_until": "2026-12-16T19:45Z"
   },
   "session_017F3EdfnbyMNJ2WfJqFCveh": {
-   "last_id": "9dc64e74-1f41-49f9-b006-d805a2dce8b8",
-   "read_until": "2026-12-19T19:45Z"
+   "last_id": "eca91abd-0efe-43b8-bc3e-2c39939bf11b",
+   "read_until": "2026-12-20T19:45Z"
   }
  },
  "backlog": {
