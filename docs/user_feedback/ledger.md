@@ -164,3 +164,13 @@
 - 休眠からの戻り方：①起動文の「日付が変わったら照合」で自分から最新版を取りに行く ②巡回が updated_at の前進を見て読み、人の発言があれば last_human_at を更新する。
 - 2026-12-21 16:20 JST：ユーザー指示「休眠24件をアーカイブ」。直前に updated_at を再確認し、24件とも 12-19 以降の動きなしを確認。**「マニュアル検証と改善」（session_01T7pui9AQZTzRaQdRZiQ5tm）だけは毎朝の状況ボード更新（trig_019Ehhq5Jv1QWSZi5jdt9kQJ）がつながっているため除外**し、23件をアーカイブした（各応答で SESSION_STATUS_ARCHIVED を確認）。戻すときは unarchive_session。
   - アーカイブした23件：017F3Edc7o1x8Ph44Jo9kXeY 公募4／017F3EdfapZLB5oCiPbuMSpR 経産省食文化／017F3EdcC12utXhayk46E1uV 日常の調査／017F3EdcFZbWHigbRrkYzHxM 関税還付／017F3EddViRPqxvBVGdCFekn 和歌山／017F3Eddwt215qPbbwSEGTMK 福島／017F3Edcn5tcEKF5eMuui5k7 公募2／017F3Edb4cVyYpPcNxhUboN8 Mac システム／017F3EdcXS4tuoTvdxqesXak コンサル企画／01V8anAwTookfYtfvApj3Vhj Office365／01FA4xBiApPqdnda9WdrfCBT list_buyer／01HnqCHcwDNuBaMMTVbUWF7t パリ売上精算／01L15jdX7ZmtKNbDL6EgpbN2 資金繰り表／01LeYv6y6Ez49QLhKnS2H8c6 年金事務所／01GPC3c4MXAtqwT9BaCmPt6U 文書ファイル修正／01XpbpMbySmz43geKZtT2oKn 画像の高品質化／019ehvr69Ccn8aZW18m8Si7K 持続化補助金 顧客／01TEQQdPE2cGXpxT2JTYT8ZA おまつり歳時記／01NtYL2cqJcw7bmyZkFScWrw 引き継ぎの自動化／01NWVvLD7NrrFZz7hriXCPMv ループ（ブラウザ側）／01KUqgh5njU8RiPqCqkCZcry KINTONE／01S4fD54p945eVVFNPNwaEWe 持続化補助金の検討／01CXHyDxrqut7p9D9GEGi3vz 公募案件検索ワークフロー
+
+## 巡回 2026-12-22（04:43 JST）
+
+- 範囲：対象7セッション・人の発言10件（休眠の除外を初適用。アーカイブ済み23件は読まず）。Drive 受け口0件。原文＝harvest_20261222.md。
+- ①公募5「これだけの記載では出すか出さないか判断できません。…もっと判断にひちような要素を盛り込み、要点を美しく見やすく提示するように」→ 型B（L0 §4 v69「質問は相手がその場で答えられる形で」・§5.5 v68「一目で中身がつかめる形」）。**既存条文で防げたはず＝発動経路の問題。** v69 系の再発2件目（1件目 12-16「これはなんですか？具体的に」）。
+  - 良い兆候：同セッションは直後の応答で判断材料をそろえて出し直し、規則を自分の CLAUDE.md に書き込んで報告した（v71「常時の指示は毎回読み直す場所へ書く」が働いた初の実測）。
+  - 悪い兆候：ご注意を管理セッションへ送ってよいかの伺い（v67）は無かった。伺いの実績＝明確なご注意7件中、伺い2・自発送付2・伺い無し3。
+  - 改訂候補（今日は発行しない）：§4 の v69 追記に「判断を求めるときは、判断に要る材料（業務・金額・資格・支払い・日程・当社に合う点と重い点）を同じ応答にそろえる」。同型がもう1件拾われたら改訂する。
+- ②東京手仕事「前回見積もりに入っていたこのような小項目も入れてください」→ 型N（欠落）・関門1「あるべきものは一次資料（前回の見積）から引く」。既存条文で防げたはず。伺いの有無は未確認（その応答は読んでいない）。
+- 機械・手順の修正：なし。発行：なし。
