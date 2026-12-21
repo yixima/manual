@@ -379,6 +379,13 @@ python3 tools/make_audit_package.py --text "$TMP/s.txt" -o "$TMP/o.md" > /dev/nu
 grep -q '<メールアドレス>' "$TMP/o.md" && chk "メールアドレスを匿名化する" 0 0 || chk "メールアドレスを匿名化する" 0 1
 grep -q '/home/<ユーザー>' "$TMP/o.md" && chk "絶対パスを匿名化する" 0 0 || chk "絶対パスを匿名化する" 0 1
 
+echo "── notify_targets.py（休眠セッションを通知しない）──"
+printf '{"data":[{"id":"s_new","title":"新","created_at":"2026-12-20T00:00:00Z"},{"id":"s_act","title":"活","created_at":"2026-10-01T00:00:00Z"},{"id":"s_old","title":"眠","created_at":"2026-10-01T00:00:00Z"},{"id":"s_unk","title":"不明"}]}' > "$TMP/ss.json"
+printf '{"sessions":{"s_act":{"last_human_at":"2026-12-15T00:00:00Z"},"s_old":{"last_human_at":"2026-11-20T00:00:00Z"}}}' > "$TMP/act.json"
+ids=$(python3 tools/notify_targets.py --sessions "$TMP/ss.json" --activity "$TMP/act.json" --now 2026-12-21T00:00:00Z --ids-only | tr '\n' ' ')
+[ "$ids" = "s_new s_act s_unk " ] && chk "14日以内に人の発言がある／新しい／不明は対象・休眠は除く" 0 0 || chk "14日以内に人の発言がある／新しい／不明は対象・休眠は除く（得た値：$ids）" 0 1
+python3 tools/notify_targets.py --sessions "$TMP/ss.json" --activity "$TMP/act.json" --now 2026-12-21T00:00:00Z | grep -q "^# s_old" && chk "休眠を名指しで一覧する" 0 0 || chk "休眠を名指しで一覧する" 0 1
+
 echo "────────────────────────────"
 echo "合格 $pass 件 / 不合格 $fail 件"
 rm -r "$TMP"

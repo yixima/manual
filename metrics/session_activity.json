@@ -1,0 +1,137 @@
+{
+ "_説明": "各セッションで最後に人が発言した日時（UTC）。tools/notify_targets.py が休眠（14日以上発言なし）の判定に使う。巡回で人の発言を見つけたら更新する。updated_at は使わない（管理セッションの send_message が押し上げるため）。",
+ "sessions": {
+  "session_017F3Edc78qgygWgTGTupNgf": {
+   "last_human_at": "2026-12-19T20:06:32.577896Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EdfUhwuujthtSCbBQMS": {
+   "last_human_at": "2026-12-18T11:32:46.523689Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3Edf9cVs7Tu9SszHZoPD": {
+   "last_human_at": "2026-12-18T11:32:32.502406Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EdfKN7zD8qfKTDK4Zbp": {
+   "last_human_at": "2026-12-15T10:16:32.363948Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EdcC6UvQSn9gx4rXRau": {
+   "last_human_at": "2026-12-18T06:26:06.146314Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EdfUhwuVWR8Vp6GRjHp": {
+   "last_human_at": "2026-12-18T09:47:16.975936Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3Edc7o1x8Ph44Jo9kXeY": {
+   "last_human_at": "2026-12-03T10:18:31.318053Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EdfapZLB5oCiPbuMSpR": {
+   "last_human_at": "2026-12-02T12:40:44.916380Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EdcFZbWHigbRrkYzHxM": {
+   "last_human_at": "2026-11-20T10:50:11.786442Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EdcC12utXhayk46E1uV": {
+   "last_human_at": "2026-11-23T15:31:12.373975Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EddViRPqxvBVGdCFekn": {
+   "last_human_at": "2026-11-17T10:41:06.916247Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EddJxmPEcbDHV762ihi": {
+   "last_human_at": "2026-12-08T06:33:14.037659Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3Eddwt215qPbbwSEGTMK": {
+   "last_human_at": "2026-11-23T05:34:41.875422Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3Edcn5tcEKF5eMuui5k7": {
+   "last_human_at": "2026-11-13T08:27:26.501959Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3Edb4cVyYpPcNxhUboN8": {
+   "last_human_at": "2026-11-05T07:09:04.682385Z",
+   "checked": "2026-12-21"
+  },
+  "session_01V8anAwTookfYtfvApj3Vhj": {
+   "last_human_at": "2026-10-25T19:09:31.931830Z",
+   "checked": "2026-12-21"
+  },
+  "session_017F3EdcXS4tuoTvdxqesXak": {
+   "last_human_at": "2026-10-30T13:53:16.180421Z",
+   "checked": "2026-12-21"
+  },
+  "session_016egEUHzTdVqCV8tTkpy435": {
+   "last_human_at": "2026-12-19T20:05:01.009896Z",
+   "checked": "2026-12-21"
+  },
+  "session_01HnqCHcwDNuBaMMTVbUWF7t": {
+   "last_human_at": "2026-10-05T12:59:19.631901Z",
+   "checked": "2026-12-21"
+  },
+  "session_01L15jdX7ZmtKNbDL6EgpbN2": {
+   "last_human_at": "2026-10-08T13:49:38.340831Z",
+   "checked": "2026-12-21"
+  },
+  "session_01LeYv6y6Ez49QLhKnS2H8c6": {
+   "last_human_at": "2026-10-01T06:41:23.038020Z",
+   "checked": "2026-12-21"
+  },
+  "session_01XpbpMbySmz43geKZtT2oKn": {
+   "last_human_at": "2026-10-15T09:58:29.726935Z",
+   "checked": "2026-12-21"
+  },
+  "session_019ehvr69Ccn8aZW18m8Si7K": {
+   "last_human_at": "2026-09-11T06:43:59.938496Z",
+   "checked": "2026-12-21"
+  },
+  "session_01TEQQdPE2cGXpxT2JTYT8ZA": {
+   "last_human_at": "2026-09-15T12:19:34.077037Z",
+   "checked": "2026-12-21"
+  },
+  "session_01GPC3c4MXAtqwT9BaCmPt6U": {
+   "last_human_at": "2026-09-28T08:16:38.586590Z",
+   "checked": "2026-12-21"
+  },
+  "session_01NtYL2cqJcw7bmyZkFScWrw": {
+   "last_human_at": "2026-09-01T10:50:59.139419Z",
+   "checked": "2026-12-21"
+  },
+  "session_01NWVvLD7NrrFZz7hriXCPMv": {
+   "last_human_at": "2026-08-28T10:23:00.104538Z",
+   "checked": "2026-12-21"
+  },
+  "session_01S4fD54p945eVVFNPNwaEWe": {
+   "last_human_at": "2026-09-16T08:10:51.567958Z",
+   "checked": "2026-12-21"
+  },
+  "session_01CXHyDxrqut7p9D9GEGi3vz": {
+   "last_human_at": "2026-11-10T08:43:28.136202Z",
+   "checked": "2026-12-21"
+  },
+  "session_01FA4xBiApPqdnda9WdrfCBT": {
+   "last_human_at": null,
+   "checked": "2026-12-21"
+  },
+  "session_01KUqgh5njU8RiPqCqkCZcry": {
+   "last_human_at": null,
+   "checked": "2026-12-21"
+  },
+  "session_01C7Lt5UvUopan8wE8xyaiQX": {
+   "last_human_at": "2026-12-18T11:57:22.363592Z",
+   "checked": "2026-12-21"
+  },
+  "session_01T7pui9AQZTzRaQdRZiQ5tm": {
+   "last_human_at": null,
+   "checked": "2026-12-21"
+  }
+ }
+}
