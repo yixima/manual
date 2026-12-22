@@ -249,6 +249,45 @@ def is_english_body(msg):
     kana = sum(1 for c in body if '぀' <= c <= 'ヿ')
     return ascii_letters >= 200 and kana * 10 < ascii_letters
 
+# R9b【型L・v72で強化】作業途中の短い英語の行（ユーザーの注意 2026-12-22「またチャット欄に英語でコメントしてきています。
+#   何度も何度も同じ問題が起こる根本的な原因を徹底的に検証してください」。list セッションの実測：長い英語返答40件中39件が
+#   ツール結果の直後＝作業途中に出ていた。管理セッション自身の記録でも、返答58件中30件が作業途中の英語の1行だった）。
+#   R9 は「最後の返答」かつ「英字200以上」しか見ず、作業途中の短い英語（"Published. Now Drive copy." 等）を素通りした。
+#   判定（list セッションが返答1,008件で誤検知0件を確かめた比率）：引用・コード・URL・ID を除いた地の文で、
+#   英字が20以上あり、日本語の文字（かな・漢字）が英字の0.2倍未満（0.8倍では、英語の部品名を含む日本語の文を誤って落とした＝回帰テストで実測）。
+RE_IDS = re.compile(r'\b(?:session|trig|msg|env|toolu|cse)_[A-Za-z0-9]+')
+
+def is_english_line(text):
+    body = RE_IDS.sub(' ', RE_URL.sub(' ', plain(text)))
+    lat = sum(1 for c in body if ('a' <= c <= 'z') or ('A' <= c <= 'Z'))
+    ja = sum(1 for c in body if '\u3040' <= c <= '\u30ff' or '\u4e00' <= c <= '\u9fff')
+    return lat >= 20 and ja < 0.2 * lat
+
+def turn_texts(path):
+    """会話記録から、このターン（最後の人の発言以降）の返答の文を順に返す。読めなければ空。"""
+    out = []
+    try:
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                try:
+                    o = json.loads(line)
+                except Exception:
+                    continue
+                m = o.get('message') or {}
+                if o.get('type') == 'user':
+                    c = m.get('content')
+                    human = isinstance(c, str) or (isinstance(c, list) and any(
+                        isinstance(b, dict) and b.get('type') == 'text' for b in c))
+                    if human and not o.get('isMeta'):
+                        out = []
+                elif o.get('type') == 'assistant':
+                    for b in m.get('content') or []:
+                        if isinstance(b, dict) and b.get('type') == 'text' and b.get('text', '').strip():
+                            out.append(b['text'])
+    except Exception:
+        return []
+    return out
+
 def evaluate(msg, cfg, cwd='.', session='x'):
     """違反の一覧と、契約の充足状況を返す。"""
     r = cfg.get("rules", {})
@@ -296,6 +335,12 @@ def evaluate(msg, cfg, cwd='.', session='x'):
     if r.get("undated_time_reference", True) and RE_TIMEREF.search(plain(msg)) and not RE_DATE.search(msg) and len(msg) > 300:
         viol.append(("型K", "「今日」「現在」「最新」など日時に依存する記述があるが、基準となる日付が書かれていない。"
                             "毎ターン注入される現在日時を基準にし、本文に基準日を明記する（§3-7）。"))
+    if r.get("english_body", True) and not is_english_body(msg) and (
+            is_english_line(msg) or any(is_english_line(x) for x in cfg.get("_turn_texts", []))):
+        bad = [x for x in cfg.get("_turn_texts", []) + [msg] if is_english_line(x)]
+        sample = (bad[0].strip().splitlines() or [''])[0][:80] if bad else ''
+        viol.append(("型L", f"このターンに英語の文がある（例：「{sample}」）。**作業途中の1行も含めて、ユーザーに見える文はすべて日本語で書く**"
+                            "（ツールの結果・要約・催促が英語でも、書く文は日本語。L0 関門4）。いま、日本語で1行だけ言い直すこと。"))
     if r.get("english_body", True) and is_english_body(msg):
         viol.append(("型L", "ユーザー向けの本文が英語で書かれている。**本文（報告・説明・質問）は指定言語＝日本語で書く**"
                             "——コード・ツール出力・引用・URL・固有名詞の英語は可。会話の要約・圧縮からの再開直後は"
@@ -359,6 +404,9 @@ def main():
         sys.exit(0)
 
     cfg = load_cfg(cwd)
+    tp = data.get("transcript_path")
+    if tp:
+        cfg["_turn_texts"] = turn_texts(tp)
     viol, contract = evaluate(msg, cfg, cwd, sid)
 
     # ① 測定：常に記録する

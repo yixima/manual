@@ -170,6 +170,27 @@ rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-t
 elcode=$(python3 -c "print('下記のコマンドを実行してください。'*20 + chr(10) + chr(96)*3 + chr(10) + 'git commit -m \"a long english command line inside a fenced code block that must be stripped by plain before counting\" && echo finished deploying the service now' + chr(10) + chr(96)*3 + chr(10) + '— 状態：完了　次：不要')")
 chk "【型L】コード/ツール出力の英語では発火しない（誤検知の回帰）" 0 "$(run "$(J "$elcode")")"
 rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
+# 【型L・v72強化】作業途中の短い英語の1行も差し戻す（ユーザーの注意 2026-12-22・list セッションの実測：英語の4割弱が作業途中）
+TR=$(mktemp)
+JT() { python3 -c "import json,sys;print(json.dumps({'last_assistant_message':sys.argv[1],'cwd':'$PWD','session_id':'test','transcript_path':sys.argv[2]},ensure_ascii=False))" "$1" "$2"; }
+python3 -c "
+import json
+rows=[{'type':'user','message':{'role':'user','content':'発行してください'}},
+      {'type':'assistant','message':{'content':[{'type':'text','text':'Published. Now adding the Drive copy and notifying sessions.'}]}},
+      {'type':'user','message':{'content':[{'type':'tool_result','content':'ok'}]}}]
+open('$TR','w').write(chr(10).join(json.dumps(r,ensure_ascii=False) for r in rows))"
+run_err "$(JT '発行しました。— 状態：完了　次：不要' "$TR")" | grep -q '型L' && chk "【型L】作業途中の英語の1行を差し戻す" 0 0 || chk "【型L】作業途中の英語の1行を差し戻す" 0 1
+rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
+python3 -c "
+import json
+rows=[{'type':'assistant','message':{'content':[{'type':'text','text':'Published. Now adding the Drive copy and notifying sessions.'}]}},
+      {'type':'user','message':{'role':'user','content':'次をお願いします'}},
+      {'type':'assistant','message':{'content':[{'type':'text','text':'ドライブの写しを追加し、9件に連絡しました。session_017F3EdbJ8bH9jDeAgsoHYGr へも送りました。'}]}}]
+open('$TR','w').write(chr(10).join(json.dumps(r,ensure_ascii=False) for r in rows))"
+chk "【型L】前のターンの英語は今回のターンで問わない／IDを含む日本語は通す" 0 "$(run "$(JT '完了しました。— 状態：完了　次：不要' "$TR")")"
+rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test "$TR"
+chk "【型L】最後の返答が短い英語でも差し戻す" 2 "$(run "$(J 'Done. Both routes return the same version now.')")"
+rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
 r1=$(run "$(J 'これから実装に着手します。')"); r2=$(run "$(J 'これから実装に着手します。')")
 chk "同一応答の差し戻しは1回まで（無限ループ防止）" "2 0" "$r1 $r2"
 rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
