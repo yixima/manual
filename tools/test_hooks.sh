@@ -180,7 +180,7 @@ rows=[{'type':'user','message':{'role':'user','content':'発行してくださ�
       {'type':'user','message':{'content':[{'type':'tool_result','content':'ok'}]}}]
 open('$TR','w').write(chr(10).join(json.dumps(r,ensure_ascii=False) for r in rows))"
 run_err "$(JT '発行しました。— 状態：完了　次：不要' "$TR")" | grep -q '型L' && chk "【型L】作業途中の英語の1行を差し戻す" 0 0 || chk "【型L】作業途中の英語の1行を差し戻す" 0 1
-rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
+rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test "$CLAUDE_MANUAL_METRICS"/.langseen-test
 python3 -c "
 import json
 rows=[{'type':'assistant','message':{'content':[{'type':'text','text':'Published. Now adding the Drive copy and notifying sessions.'}]}},
@@ -189,6 +189,14 @@ rows=[{'type':'assistant','message':{'content':[{'type':'text','text':'Published
 open('$TR','w').write(chr(10).join(json.dumps(r,ensure_ascii=False) for r in rows))"
 chk "【型L】前のターンの英語は今回のターンで問わない／IDを含む日本語は通す" 0 "$(run "$(JT '完了しました。— 状態：完了　次：不要' "$TR")")"
 rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test "$TR"
+python3 -c "
+import json
+rows=[{'type':'user','message':{'role':'user','content':'発行してください'}},
+      {'type':'assistant','message':{'content':[{'type':'text','text':'Published. Now adding the Drive copy and notifying sessions.'}]}}]
+open('$TR','w').write(chr(10).join(json.dumps(r,ensure_ascii=False) for r in rows))"
+a1=$(run "$(JT '言い直します。発行しました。' "$TR")"); a2=$(run "$(JT '日本語で言い直しました。完了です。' "$TR")")
+chk "【型L】同じ英語の行は1回だけ差し戻す（言い直し後に止め続けない＝誤作動の回帰）" "2 0" "$a1 $a2"
+rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test "$CLAUDE_MANUAL_METRICS"/.langseen-test "$TR"
 chk "【型L】最後の返答が短い英語でも差し戻す" 2 "$(run "$(J 'Done. Both routes return the same version now.')")"
 rm -f "$CLAUDE_MANUAL_METRICS"/.stopguard-test "$CLAUDE_MANUAL_METRICS"/.terms-test
 r1=$(run "$(J 'これから実装に着手します。')"); r2=$(run "$(J 'これから実装に着手します。')")

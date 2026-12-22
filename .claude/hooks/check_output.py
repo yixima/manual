@@ -406,7 +406,24 @@ def main():
     cfg = load_cfg(cwd)
     tp = data.get("transcript_path")
     if tp:
-        cfg["_turn_texts"] = turn_texts(tp)
+        # 一度差し戻した英語の行は、二度と問わない（v72 の実地で、言い直したあとも同じ行で
+        # 差し戻しが続いた＝作業を止める誤作動。§2-9・CLAUDE.md「フックが誤検知で作業を止めたら」）。
+        seen_f = metrics_dir(cwd) / f'.langseen-{sid}'
+        try:
+            seen = set(seen_f.read_text().split()) if seen_f.exists() else set()
+        except Exception:
+            seen = set()
+        tt = turn_texts(tp)
+        cfg["_turn_texts"] = [x for x in tt
+                              if hashlib.sha256(x.encode('utf-8')).hexdigest()[:16] not in seen]
+        try:
+            new_seen = {hashlib.sha256(x.encode('utf-8')).hexdigest()[:16]
+                        for x in cfg["_turn_texts"] if is_english_line(x)}
+            if new_seen:
+                metrics_dir(cwd).mkdir(parents=True, exist_ok=True)
+                seen_f.write_text("\n".join(sorted(seen | new_seen)))
+        except Exception:
+            pass
     viol, contract = evaluate(msg, cfg, cwd, sid)
 
     # ① 測定：常に記録する
