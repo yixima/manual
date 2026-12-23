@@ -2,8 +2,8 @@
  "_説明": "各セッションで最後に人が発言した日時（UTC）。tools/notify_targets.py が休眠（14日以上発言なし）の判定に使う。巡回で人の発言を見つけたら更新する。updated_at は使わない（管理セッションの send_message が押し上げるため）。",
  "sessions": {
   "session_017F3Edc78qgygWgTGTupNgf": {
-   "last_human_at": "2026-12-19T20:06:32.577896Z",
-   "checked": "2026-12-21"
+   "last_human_at": "2026-12-23T12:49:05Z",
+   "checked": "2026-12-24"
   },
   "session_017F3EdfUhwuujthtSCbBQMS": {
    "last_human_at": "2026-12-18T11:32:46.523689Z",
@@ -126,16 +126,16 @@
    "checked": "2026-12-21"
   },
   "session_01C7Lt5UvUopan8wE8xyaiQX": {
-   "last_human_at": "2026-12-22T08:11:32Z",
-   "checked": "2026-12-23"
+   "last_human_at": "2026-12-23T11:56:08Z",
+   "checked": "2026-12-24"
   },
   "session_01T7pui9AQZTzRaQdRZiQ5tm": {
    "last_human_at": null,
    "checked": "2026-12-21"
   },
   "session_017F3EdfnbyMNJ2WfJqFCveh": {
-   "last_human_at": "2026-12-22T08:02:44Z",
-   "checked": "2026-12-23"
+   "last_human_at": "2026-12-23T11:53:11Z",
+   "checked": "2026-12-24"
   }
  }
 }
