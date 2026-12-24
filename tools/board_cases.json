@@ -233,6 +233,13 @@
    ],
    "status": "未作成",
    "_note": "2026-12-16 登録（到着を待たない規則）。[Code] セッション「JETRO ハンズオン」（session_017F3EdfKN7zD8qfKTDK4Zbp・2026-12-15 新設・hojo）。経歴書を作成中、Drive の claude_handover/kobo_anken/jetro_handson/ に完成版を置く方針の可否を確認中＝BLOCKED。v67 適用済みと申告。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）"
+  },
+  "event_research": {
+   "expected": [
+    "event_research_handover_latest.md"
+   ],
+   "status": "配置済み",
+   "_note": "2026-12-24 ボード照合で新検出・登録。受け口に新フォルダ event_research/（12/15 11:45 UTC 作成）と固定名 event_research_handover_latest.md＋版 event_research_handover_20261215_v2.md（いずれも38,011B・同サイズ）を実測（Google Drive search_files）。対応セッションはクラウド Code 一覧に該当なし——Chat/Cowork 発とみられる【未確認・推測】。案件名は配置ファイル名から採録（ユーザー宣言で確定）"
   }
  }
 }
