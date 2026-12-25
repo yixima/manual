@@ -386,6 +386,15 @@ ids=$(python3 tools/notify_targets.py --sessions "$TMP/ss.json" --activity "$TMP
 [ "$ids" = "s_new s_act s_unk " ] && chk "14日以内に人の発言がある／新しい／不明は対象・休眠は除く" 0 0 || chk "14日以内に人の発言がある／新しい／不明は対象・休眠は除く（得た値：$ids）" 0 1
 python3 tools/notify_targets.py --sessions "$TMP/ss.json" --activity "$TMP/act.json" --now 2026-12-21T00:00:00Z | grep -q "^# s_old" && chk "休眠を名指しで一覧する" 0 0 || chk "休眠を名指しで一覧する" 0 1
 
+echo "── build_latest.py（CLAUDE.md の版の置き換えは版の表記だけ）──"
+python3 -c "
+import re,sys
+sys.path.insert(0,'tools')
+src=open('tools/build_latest.py',encoding='utf-8').read()
+assert \"re.sub(r'v\\\\d+', ver, head)\" not in src
+" && chk "版の一括置き換え（r'v\\d+'）が残っていない" 0 0 || chk "版の一括置き換え（r'v\\d+'）が残っていない" 0 1
+grep -q 'trig_019Ehhq5Jv1QWSZi5jdt9kQJ' CLAUDE.md && chk "CLAUDE.md の定期実行の番号が化けていない" 0 0 || chk "CLAUDE.md の定期実行の番号が化けていない" 0 1
+
 echo "────────────────────────────"
 echo "合格 $pass 件 / 不合格 $fail 件"
 rm -r "$TMP"

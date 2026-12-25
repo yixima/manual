@@ -40,7 +40,10 @@ def sync_claude_md(card, ver, date):
         return
     head = cur[:i]
     # 上半分に残っている旧版の表記も合わせて直す（版ずれの温床になるため）
-    head = re.sub(r'v\d+', ver, head)
+    # 版の表記だけを置き換える（「汎用マニュアル vNN」と「…_vNN.md」）。
+    # 以前は r'v\d+' を全部置き換えており、定期実行の番号 trig_…Jv1Q… の中の v1 まで v73 に化けた（2026-12-25 実測）。
+    head = re.sub(r'(汎用マニュアル )v\d+', lambda m: m.group(1) + ver, head)
+    head = re.sub(r'(_)v\d+(\.md)', lambda m: m.group(1) + ver + m.group(2), head)
     p.write_text(head + card.read_text(encoding='utf-8'), encoding='utf-8')
     print(f'  CLAUDE.md  … コアカードの実体を {ver}（{date}）へ同期した')
 
