@@ -39,3 +39,12 @@
 - 外に残す：定期実行が付いているセッション（T3 が確かめられるまで）、お手元の端末で動くセッション（list 3・list 04）、中継役。
 - プロジェクトへ入れてよい：定期実行の無い案件のセッションで、今後もマニュアル改良の文脈で使うもの。
 - 入れたら `metrics/session_activity.json` から外の通知先として外れる（アーカイブ扱い）。
+
+## テストの手順（テスト用プロジェクトの会話が行う）
+
+テスト用プロジェクトの会話は、この節の T1〜T3 を順に行い、結果を下の3か所すべてに残す。どのセッションの作業も止めない。条文は書き換えない。チャットは日本語で書く。
+
+- T1：自分（プロジェクトの会話）と、テスト用に1本立てたスレッドの両方で、①設定欄の起動文（「汎用マニュアル：常時適用（ブートローダー」で始まる個人の設定）が見えているか ②yixima/manual の CLAUDE.md を読んだか、を確かめる。
+- T2：mcp__claude-code-remote__list_sessions（mine:true・limit 10）が使えるか、外の普通のセッション「マニュアル 02」（session_017F3EdbJ8bH9jDeAgsoHYGr）の list_events（kinds:["user"]・limit 3）が読めるか、そのセッションへ send_message（priority: later）で結果を送れるか、を試す。
+- T3：mcp__claude-code-remote__list_triggers が使えるか、プロジェクトの中で定期実行（毎日1回・中身は「巡回のテスト：該当なし」の1行だけ）を作れるか、を試し、作れたらすぐ無効にする。
+- 結果の残し方：①T2 の send_message（届けばそれで受け取れる） ②このリポジトリの docs/project_test_result.md に追記して main へ push ③Google ドライブ `claude_manual/claude_manual_feedback_inbox/` に `feedback_<日付>_project_test.md` として平文で置く。
