@@ -395,6 +395,13 @@ assert \"re.sub(r'v\\\\d+', ver, head)\" not in src
 " && chk "版の一括置き換え（r'v\\d+'）が残っていない" 0 0 || chk "版の一括置き換え（r'v\\d+'）が残っていない" 0 1
 grep -q 'trig_019Ehhq5Jv1QWSZi5jdt9kQJ' CLAUDE.md && chk "CLAUDE.md の定期実行の番号が化けていない" 0 0 || chk "CLAUDE.md の定期実行の番号が化けていない" 0 1
 
+echo "── relay_check.py（外のセッションへの通知の抜けを検出）──"
+printf '{"version":"v74","issued":"x"}' > "$TMP/lj.json"; printf '{"notified_version":"v73"}' > "$TMP/rs.json"
+python3 tools/relay_check.py --latest "$TMP/lj.json" --state "$TMP/rs.json" >/dev/null; chk "未通知の新しい版があれば exit 10" 10 $?
+printf '{"version":"v73","issued":"x"}' > "$TMP/lj.json"
+python3 tools/relay_check.py --latest "$TMP/lj.json" --state "$TMP/rs.json" >/dev/null; chk "通知済みの版なら exit 0" 0 $?
+python3 tools/relay_check.py --state "$TMP/rs2.json" --mark v74 >/dev/null && python3 tools/relay_check.py --latest "$TMP/lj.json" --state "$TMP/rs2.json" >/dev/null; chk "記録した版より古い配布元では通知しない" 0 $?
+
 echo "────────────────────────────"
 echo "合格 $pass 件 / 不合格 $fail 件"
 rm -r "$TMP"
