@@ -229,10 +229,11 @@
   },
   "jetro_handson": {
    "expected": [
-    "（kobo_anken/jetro_handson/ 内）jetro_handson_handover_latest.md"
+    "（kobo_anken/ 内の枝）jetro_handson_handover_latest.md"
    ],
-   "status": "未作成",
-   "_note": "2026-12-16 登録（到着を待たない規則）。[Code] セッション「JETRO ハンズオン」（session_017F3EdfKN7zD8qfKTDK4Zbp・2026-12-15 新設・hojo）。経歴書を作成中、Drive の claude_handover/kobo_anken/jetro_handson/ に完成版を置く方針の可否を確認中＝BLOCKED。v67 適用済みと申告。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）"
+   "status": "配置済み（kobo_anken/ 内の枝）",
+   "_note": "2026-12-16 登録（到着を待たない規則）。[Code] セッション「JETRO ハンズオン」（session_017F3EdfKN7zD8qfKTDK4Zbp・2026-12-15 新設・hojo）。経歴書を作成中、Drive の claude_handover/kobo_anken/jetro_handson/ に完成版を置く方針の可否を確認中＝BLOCKED。v67 適用済みと申告。引き継ぎ未作成。11/11 以降の新設のため v65 通知トリガー無し。案件名は仮（ユーザー宣言で確定）",
+   "note": "2026-12-25 ボード照合：受け口 kobo_anken/ 直下に jetro_handson_handover_latest.md と版 jetro_handson_handover_20261224_v1.md（いずれも 6,259B・2026-12-24 11:53 UTC）を実測（Google Drive search_files）。あわせてサブフォルダ kobo_anken/jetro_handson/（経歴書の雛形 keirekisho_template_v1.md）を確認。JETRO ハンズオン セッション（session_017F3EdfKN7zD8qfKTDK4Zbp）が自分で配置。前日までの「未作成」は解消。"
   },
   "event_research": {
    "expected": [
