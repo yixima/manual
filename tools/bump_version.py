@@ -54,9 +54,12 @@ def main():
         lines[i] = lines[i].replace(cur, new).replace(cur_date, today)
     card.write_text(''.join(lines), encoding='utf-8')
 
-    for p in ('tools/test_tools.sh', 'README.md'):
-        f = pathlib.Path(p)
-        f.write_text(f.read_text(encoding='utf-8').replace(cur, new), encoding='utf-8')
+    # README は現行版の案内なので全体を、試験はファイル名の版（_vNN.md）だけを置き換える。
+    # 以前は試験も全体を置き換えており、試験用の例の版番号まで化けて検査が落ちた（2026-12-26 実測）。
+    f = pathlib.Path('README.md')
+    f.write_text(f.read_text(encoding='utf-8').replace(cur, new), encoding='utf-8')
+    f = pathlib.Path('tools/test_tools.sh')
+    f.write_text(f.read_text(encoding='utf-8').replace(f'_{cur}.md', f'_{new}.md'), encoding='utf-8')
 
     bm = bm.replace(f"VER, DATE = '{cur}', '{cur_date}'",
                     f"VER, DATE = '{new}', '{today}'")
