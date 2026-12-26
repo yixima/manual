@@ -167,15 +167,17 @@
   },
   "kobo_research_auto": {
    "expected": [
-    "kobo_research_auto_handover_latest.md"
+    "kobo_anken_handover_latest.md"
    ],
-   "_note": "2026-11-12 登録。「kobo_anken 公募案件リサーチ（自動運転）」＝検索WF2 の子セッション（11/11 新設・毎朝/週次 Routine 2本を自己保有・承認待ち）。引き継ぎ未作成。枝として kobo_anken/ 配下へ置く案も可——確定は配置時"
+   "_note": "2026-11-12 登録。「kobo_anken 公募案件リサーチ（自動運転）」＝検索WF2 の子セッション（11/11 新設・毎朝/週次 Routine 2本を自己保有・承認待ち）。引き継ぎ未作成。枝として kobo_anken/ 配下へ置く案も可——確定は配置時。【2026-12-26 訂正】本セッションの作業ブランチ claude/public-bid-search-workflow-uzj3te は「12/9 に取り込み済み」と kobo_anken の引き継ぎ（12/25版）に記載があるため、照合先を kobo_anken の固定名へ変更（休眠中）",
+   "status": "配置済み（親 kobo_anken の固定名）"
   },
   "kensaku_wf5": {
    "expected": [
-    "kensaku_wf5_handover_latest.md"
+    "kobo_anken_handover_latest.md"
    ],
-   "_note": "2026-12-04 登録。[Code] セッション「公募案件検索ワークフロー 5」（12/3 10:31 新設・hojo・main 起点）。main への settings.json/CLAUDE.md 反映後の新セッションで、承認停止なしに公開・保存まで完走した模様＝承認問題の構造修正の検証1例目【未確認・推測：トランスクリプト未読・到達状況から推定】。引き継ぎは自力保存と申告（受け口での固定名は要確認）"
+   "_note": "2026-12-04 登録。[Code] セッション「公募案件検索ワークフロー 5」（12/3 10:31 新設・hojo・main 起点）。main への settings.json/CLAUDE.md 反映後の新セッションで、承認停止なしに公開・保存まで完走した模様＝承認問題の構造修正の検証1例目【未確認・推測：トランスクリプト未読・到達状況から推定】。引き継ぎは自力保存と申告（受け口での固定名は要確認）。【2026-12-26 訂正】「引き継ぎ未作成」は誤報だった。kobo_anken/ の kobo_anken_handover_20261225.md（93,992B・12/25 18:56 JST。固定名も同サイズ）の冒頭に、本セッションのID session_017F3EdcC6UvQSn9gx4rXRau と作業ブランチ claude/charming-newton-y2u5fd の記載を実測（Google Drive search_files）。照合先を kobo_anken の固定名へ変更",
+   "status": "配置済み（親 kobo_anken の固定名）"
   },
   "tokyo_teshigoto": {
    "expected": [
@@ -241,6 +243,13 @@
    ],
    "status": "配置済み",
    "_note": "2026-12-24 ボード照合で新検出・登録。受け口に新フォルダ event_research/（12/15 11:45 UTC 作成）と固定名 event_research_handover_latest.md＋版 event_research_handover_20261215_v2.md（いずれも38,011B・同サイズ）を実測（Google Drive search_files）。対応セッションはクラウド Code 一覧に該当なし——Chat/Cowork 発とみられる【未確認・推測】。案件名は配置ファイル名から採録（ユーザー宣言で確定）"
+  },
+  "yamagata": {
+   "expected": [
+    "yamagata_handover_latest.md"
+   ],
+   "status": "固定名未作成",
+   "_note": "2026-12-26 ボード照合で新検出・登録（12/9 から置かれていたが前日までの照合は固定名だけを見ていたため漏れていた）。受け口の yamagata/ に yamagata_handover_20261209_v2.md（25,283B・12/9 22:18 JST）だけがあり、固定名 _latest が無い。山形県「ドイツ向け県産品テストマーケティング事業」。対応セッションはクラウド Code 一覧に該当なし——プロジェクト「自治体企画提案」の Chat/Cowork 発とみられる【未確認・推測】。案件名は配置ファイル名から採録（ユーザー宣言で確定）"
   }
  }
 }
